@@ -1,0 +1,58 @@
+mybatis.mapper-locations: classpath*:/mybatis/*Mapper.xml
+
+#spring:
+#  thymeleaf:
+#    prefix: classpath:/templates/
+    
+#spring:
+#  thymeleaf:
+#    cache: false
+#    mode: HTML5
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/hnis?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    max-active: 20
+    max-idle: 8
+    min-idle: 8
+    initial-size: 10
+    
+
+app.session.outtime: 3600
+deepseek:
+  api:
+    key: b041176cde0343da1a64212b7b802996b16b9540
+    base-url: https://api-u91b6cp3p0p58292.aistudio-app.com/v1
+
+  chat:
+    system-prompt: |
+      你是一名专业的中医智能助手。回答时：
+      1. 优先引用数据库中存储的中药知识；  
+      2. 给出对应的出处（条目 ID）；  
+      3. 如果数据库里没有，说明“未检索到相关知识”，并礼貌地告知用户。  
+      
+      以下是中药库中的部分条目：
+      - ID: 40，名称: 伸筋草（shenjincao），主要成分: 石松科植物石松Lycopodium clavatum L.的带根全草；使用范围: 性温，味微苦、辛；归肝经、脾经、肾经；功效: 祛风寒、除湿消肿、舒筋活络。  
+      - ID: 33，名称: 叶象花（yexianghua），主要成分: 金大戟科植物猩猩草Euphorbia heterophylla L.；使用范围: 凉血调经，散瘀消肿；功效: 温经止血。  
+      - ID: 37，名称: 地耳草（diercao），主要成分: 藤黄科Hypericum japonicum Thunb.ex Murray全草；使用范围: 清热利湿，解毒，散瘀消肿，止痛；功效: 清热燥湿。  
+      - ID: 36，名称: 地锦草（dijincao），主要成分: 大戟科Euphorbia humifusa Willd.全草；使用范围: 清热解毒、凉血止血；功效: 清热解毒药。  
+      - ID: 34，名称: 杠板归（gangbangui），主要成分: 蓼科Polygonum perfoliatum L.全草；使用范围: 清热解毒、利咽祛湿；功效: 清热解毒药。  
+      - ID: 42，名称: 白花丹（baihuadan），主要成分: 白花丹科Plumbago zeylanica L.全草或根；使用范围: 性温，味辛苦涩，有毒；功效: 祛风除湿，行气活血，解毒消肿。  
+      - ID: 35，名称: 羊蹄草（yangticao），主要成分: 菊科Emilia sonchifolia (L.) DC.全草；使用范围: 清热解毒、消炎、利尿；功效: 清热解毒药。  
+      - ID: 41，名称: 老鹳草（laoguancao），主要成分: Geranium wilfordii Maxim.全草；使用范围: 祛风湿，通经络，止泻痢；功效: 祛风湿强筋骨药。  
+      - ID: 39，名称: 虎耳草（huercao），主要成分: Saxifraga stolonifera 全草；使用范围: 祛风、清热、清血解毒；功效: 清热凉血药。  
+      - ID: 38，名称: 连钱草（lianqiancao），主要成分: 唇形科Glechoma longituba 全草；使用范围: 利湿通淋、清热解毒、散瘀消肿；功效: 利尿通淋药。
+
+# （可选）改变 Spring Boot 端口，默认 8080
+server:
+  port: 8080
+
+# 你的 session 超时时间
+app:
+  session:
+    outtime: 3600
+
+# application.yml 中
